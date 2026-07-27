@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omalive - Movie Streaming</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">🎬 Omalive</h1>
+            <p class="tagline">Stream Movies Instantly</p>
+        </header>
+
+        <div class="search-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-box" 
+                placeholder="Search for a movie..."
+                autocomplete="off"
+            >
+            <div id="suggestions" class="suggestions-list"></div>
+        </div>
+
+        <div id="moviePlayer" class="movie-player hidden">
+            <button id="backBtn" class="back-btn">← Back to Search</button>
+            <h2 id="movieTitle" class="movie-title"></h2>
+            <div class="player-container">
+                <iframe 
+                    id="movieFrame" 
+                    class="player" 
+                    allow="fullscreen" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </div>
+
+        <div id="moviesGrid" class="movies-grid"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
