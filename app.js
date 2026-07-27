@@ -1,6 +1,6 @@
 // API Configuration
-const OMDB_API_KEY = 'YOUR_OMDB_API_KEY'; // Get free key from https://www.omdbapi.com/
-const TMDB_API_KEY = 'YOUR_TMDB_API_KEY'; // Get free key from https://www.themoviedb.org/settings/api
+const OMDB_API_KEY = '3e4b5ec1'; // Get free key from https://www.omdbapi.com/
+const TMDB_API_KEY = '3747f1375b1102797700f2ba321a001d'; // Get free key from https://www.themoviedb.org/settings/api
 const STREAMING_API = 'https://vidapi.xyz/embed/movie';
 
 // DOM Elements
