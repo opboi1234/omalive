@@ -1,6 +1,5 @@
-// API Configuration - REPLACE WITH YOUR OWN KEY!
-// Get free key at: https://www.omdbapi.com/apikey.aspx
-const OMDB_API_KEY = 'YOUR_OWN_OMDB_KEY_HERE'; 
+// API Configuration - Your Personal OMDB API Key
+const OMDB_API_KEY = '1d3c0152'; // Your personal API key
 const STREAMING_API = 'https://vidapi.xyz/embed/movie';
 
 // Offline movie database (fallback when API is unavailable)
@@ -71,14 +70,7 @@ async function searchMovies(query) {
     try {
         console.log('🔍 Searching for:', query);
         
-        // Check if API key is set up
-        if (OMDB_API_KEY === 'YOUR_OWN_OMDB_KEY_HERE') {
-            console.log('⚠️ Using offline mode - API key not configured');
-            searchOfflineMovies(query);
-            return;
-        }
-        
-        // Try OMDB API
+        // Try OMDB API with user's personal key
         const response = await fetch(
             `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&type=movie&apikey=${OMDB_API_KEY}`,
             { method: 'GET', headers: { 'Accept': 'application/json' } }
@@ -93,6 +85,7 @@ async function searchMovies(query) {
             displaySuggestions(data.Search);
             suggestionsContainer.classList.add('show');
             usingOfflineMode = false;
+            console.log('✅ Found', data.Search.length, 'movies from OMDB API');
         } else {
             console.log('ℹ️ No results from API, trying offline database');
             searchOfflineMovies(query);
@@ -210,18 +203,9 @@ function goBackToSearch() {
 // Initialize
 function init() {
     console.log('🎬 Omalive Movie Streaming Website Initialized');
-    
-    if (OMDB_API_KEY === 'YOUR_OWN_OMDB_KEY_HERE') {
-        console.warn('⚠️ WARNING: Using offline mode (demo movies only)');
-        console.log('📝 To enable full search, get your own OMDB API key:');
-        console.log('1. Go to https://www.omdbapi.com/apikey.aspx');
-        console.log('2. Sign up for free');
-        console.log('3. Copy your API key');
-        console.log('4. Edit app.js and replace YOUR_OWN_OMDB_KEY_HERE with your key');
-    } else {
-        console.log('✅ OMDB API is configured and ready!');
-    }
+    console.log('✅ OMDB API is configured and ready!');
     console.log('📝 Using VidAPI for streaming');
+    console.log('🔑 API Key is set up - you can search for any movie!');
 }
 
 // Run on page load
