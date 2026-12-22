@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -41,10 +42,8 @@ header {
 
 .search-section {
     position: relative;
-    margin-bottom: 50px;
+    margin: 0 auto 50px;
     max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .search-box {
@@ -74,7 +73,7 @@ header {
     top: 100%;
     left: 0;
     right: 0;
-    background: rgba(22, 33, 62, 0.95);
+    background: #16213e;
     border: 2px solid #ff6b6b;
     border-top: none;
     border-radius: 0 0 20px 20px;
@@ -92,26 +91,22 @@ header {
     padding: 12px 20px;
     cursor: pointer;
     border-bottom: 1px solid rgba(255, 107, 107, 0.2);
-    transition: background 0.2s ease;
     display: flex;
     align-items: center;
     gap: 15px;
+    transition: background 0.2s ease;
 }
 
 .suggestion-item:hover {
     background: rgba(255, 107, 107, 0.3);
 }
 
-.suggestion-item:last-child {
-    border-bottom: none;
-}
-
 .suggestion-poster {
     width: 40px;
     height: 60px;
-    background: rgba(255, 255, 255, 0.1);
     border-radius: 4px;
     object-fit: cover;
+    background: #444;
 }
 
 .suggestion-info {
@@ -163,21 +158,28 @@ header {
 .player-container {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
     border-radius: 15px;
+    background: #000;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 .player {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: none;
     border-radius: 15px;
+}
+
+.security-message {
+    margin-top: 15px;
+    text-align: center;
+    color: #a8a8a8;
+    font-size: 0.9em;
 }
 
 .movies-grid {
@@ -187,57 +189,12 @@ header {
     margin-top: 40px;
 }
 
-.movie-card {
-    cursor: pointer;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 107, 107, 0.3);
-}
-
-.movie-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.3);
-    border-color: #ff6b6b;
-}
-
-.movie-card-image {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.movie-card-info {
-    padding: 15px;
-}
-
-.movie-card-title {
-    font-size: 1.1em;
-    font-weight: 600;
-    margin-bottom: 8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.movie-card-year {
-    font-size: 0.9em;
-    color: #a8a8a8;
-}
-
 .empty-state {
     text-align: center;
     padding: 60px 20px;
     color: #a8a8a8;
 }
 
-.empty-state p {
-    font-size: 1.2em;
-}
-
-/* Scrollbar styling */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -255,19 +212,9 @@ header {
     background: #feca57;
 }
 
-/* Responsive design */
 @media (max-width: 768px) {
     .logo {
         font-size: 2em;
-    }
-
-    .movies-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 15px;
-    }
-
-    .movie-card-image {
-        height: 220px;
     }
 
     .movie-title {
@@ -291,14 +238,5 @@ header {
     .search-box {
         font-size: 1em;
         padding: 12px 15px;
-    }
-
-    .movies-grid {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-        gap: 10px;
-    }
-
-    .movie-card-image {
-        height: 180px;
     }
 }
