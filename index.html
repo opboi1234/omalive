@@ -1,79 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Omalive - Movie Streaming</title>
-
-    <!-- Website security policy -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
         script-src 'self';
         style-src 'self';
         img-src 'self' data: https://m.media-amazon.com;
         connect-src 'self' https://www.omdbapi.com;
-        frame-src https://vidapi.xyz;
+        media-src 'self' blob:;
         object-src 'none';
         base-uri 'self';
         form-action 'self';
         upgrade-insecure-requests;
     ">
-
+    <meta name="theme-color" content="#101523">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Omalive — Your watchlist</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
-
 <body>
-    <div class="container">
-
-        <header>
-            <h1 class="logo">🎬 Omalive</h1>
-            <p class="tagline">Stream Movies Instantly</p>
+    <main class="container">
+        <header class="site-header">
+            <a class="brand" href="./" aria-label="Omalive home">Omalive<span>+</span></a>
+            <p>A quiet place for your movies and shows.</p>
         </header>
 
-        <div class="search-section">
-            <input
-                type="text"
-                id="searchInput"
-                class="search-box"
-                placeholder="Search for a movie..."
-                autocomplete="off"
-            >
+        <section class="search-section" aria-labelledby="searchHeading">
+            <h1 id="searchHeading">Find something to watch</h1>
+            <form id="searchForm" class="search-form" role="search">
+                <label class="sr-only" for="searchInput">Search titles</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search movies or TV shows"
+                    autocomplete="off"
+                    minlength="2"
+                >
+                <label class="sr-only" for="searchType">Title type</label>
+                <select id="searchType">
+                    <option value="all">Everything</option>
+                    <option value="movie">Movies</option>
+                    <option value="series">TV shows</option>
+                </select>
+                <button type="submit">Search</button>
+            </form>
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+            <div id="searchResults" class="title-grid" aria-live="polite"></div>
+        </section>
 
-            <div id="suggestions" class="suggestions-list"></div>
-        </div>
-
-        <div id="moviePlayer" class="movie-player hidden">
-
-            <button id="backBtn" class="back-btn">
-                ← Back to Search
-            </button>
-
-            <h2 id="movieTitle" class="movie-title"></h2>
-
-            <div class="player-container">
-                <iframe
-                    id="movieFrame"
-                    class="player"
-                    title="Movie Player"
-                    sandbox="allow-scripts allow-presentation"
-                    allow="fullscreen"
-                    allowfullscreen
-                    referrerpolicy="no-referrer"
-                ></iframe>
+        <section id="detailsSection" class="details-section" hidden aria-live="polite">
+            <div class="section-heading">
+                <h2 id="detailsTitle">Title details</h2>
+                <button id="closeDetails" class="quiet-button" type="button">Close</button>
             </div>
+            <div id="detailsContent"></div>
+        </section>
 
-            <p class="security-message">
-                🛡️ Omalive security protection is enabled.
-            </p>
+        <section class="watchlist-section" aria-labelledby="watchlistHeading">
+            <div class="section-heading">
+                <div>
+                    <h2 id="watchlistHeading">My watchlist</h2>
+                    <p class="section-caption">Saved on this device</p>
+                </div>
+                <span id="watchlistCount" class="count-badge">0</span>
+            </div>
+            <div id="watchlist" class="title-grid"></div>
+        </section>
 
-        </div>
-
-        <div id="moviesGrid" class="movies-grid"></div>
-
-    </div>
-
-    <script src="app.js"></script>
+        <footer>
+            <p>Omalive never opens pop-up windows. Videos are played from files you choose on your device.</p>
+        </footer>
+    </main>
 </body>
 </html>
