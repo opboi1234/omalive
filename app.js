@@ -68,7 +68,7 @@ function handleSearch() {
     if (query.length < 2) {
         searchRequestNumber++;
         closeSuggestions();
-        searchStatus.textContent = 'Search the catalog, then select a video file from your device to play it here.';
+        searchStatus.textContent = 'Search for a movie or show, then choose a result to play it.';
         return;
     }
 
@@ -259,6 +259,6 @@ function goBackToSearch() {
     selectedTitle = null;
     moviePlayer.classList.add('hidden');
     searchInput.value = '';
-    searchStatus.textContent = 'Search the catalog, then select a video file from your device to play it here.';
+    searchStatus.textContent = 'Search for a movie or show, then choose a result to play it.';
     searchInput.focus();
 }
