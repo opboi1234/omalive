@@ -1,413 +1,264 @@
-
-// ========================================
-// OMALIVE CONFIGURATION
-// ========================================
-
 const OMDB_API_KEY = '1d3c0152';
 
-const STREAMING_API = 'https://vidapi.xyz/embed/movie';
-
-const ALLOWED_STREAM_ORIGIN = 'https://vidapi.xyz';
-
-// Offline movie database
-const OFFLINE_MOVIES = [
-    {
-        Title: 'The Shawshank Redemption',
-        Year: '1994',
-        imdbID: 'tt0111161',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BMDFkYTc0MGEtZmNhMC00ZDIzLWFmNTEtODM1ZDJjNWMwMzc1XkEyXkFqcGdeQXVyMzMwMzk3Mzg@._V1_SX300.jpg'
-    },
-    {
-        Title: 'The Godfather',
-        Year: '1972',
-        imdbID: 'tt0068646',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmEtYTIzNS00NTU0LWExY2EtZDI1MDI1MDE2YTliXkEyXkFqcGdeQXVyNzU1NzE3NTg@._V1_SX300.jpg'
-    },
-    {
-        Title: 'The Dark Knight',
-        Year: '2008',
-        imdbID: 'tt0468569',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF8yXkEyXkFqcGdeQXVyNzU1NzE3NTg@._V1_SX300.jpg'
-    },
-    {
-        Title: 'Inception',
-        Year: '2010',
-        imdbID: 'tt1375666',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BMjAxMzc5NzAxN15BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg'
-    },
-    {
-        Title: 'Interstellar',
-        Year: '2014',
-        imdbID: 'tt0816692',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDAtMmE0MS00ZDxhLWE3ZGQtODExMzc0ZDJiMzlmXkEyXkFqcGdeQXVyMzQ0MjMwOTc@._V1_SX300.jpg'
-    },
-    {
-        Title: 'Avatar',
-        Year: '2009',
-        imdbID: 'tt0499549',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BMjEyOTYyMzUxNl8yXkEyXkFqcGdeQXVyMTUzMTg4Mzg@._V1_SX300.jpg'
-    },
-    {
-        Title: 'Avatar: The Last Airbender',
-        Year: '2024',
-        imdbID: 'tt13822086',
-        Poster: ''
-    },
-    {
-        Title: 'Pulp Fiction',
-        Year: '1994',
-        imdbID: 'tt0110912',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BNGNhMDIzZTUtNTBlZi00MTRlLWFjM2ItMDJlNDRlMDk1NDA1XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SX300.jpg'
-    },
-    {
-        Title: 'The Matrix',
-        Year: '1999',
-        imdbID: 'tt0133093',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTAwLWI3NTctNzc1ZmQ2ZDkzNzA1XkEyXkFqcGdeQXVyNjU0OTQ0YQ@@._V1_SX300.jpg'
-    },
-    {
-        Title: 'Forrest Gump',
-        Year: '1994',
-        imdbID: 'tt0109830',
-        Poster: 'https://m.media-amazon.com/images/M/MV5BNWIwODRlMTAtY2ZjMS00Nzg5LWJjMGMtNmEyNWM3NzE1ODg1XkEyXkFqcGdeQXVyMTQxNzMzNTA@._V1_SX300.jpg'
-    }
+const OFFLINE_TITLES = [
+    { Title: 'The Shawshank Redemption', Year: '1994', imdbID: 'tt0111161', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BMDFkYTc0MGEtZmNhMC00ZDIzLWFmNTEtODM1ZDJjNWMwMzc1XkEyXkFqcGdeQXVyMzMwMzk3Mzg@._V1_SX300.jpg' },
+    { Title: 'The Godfather', Year: '1972', imdbID: 'tt0068646', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmEtYTIzNS00NTU0LWExY2EtZDI1MDI1MDE2YTliXkEyXkFqcGdeQXVyNzU1NzE3NTg@._V1_SX300.jpg' },
+    { Title: 'The Dark Knight', Year: '2008', imdbID: 'tt0468569', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF8yXkEyXkFqcGdeQXVyNzU1NzE3NTg@._V1_SX300.jpg' },
+    { Title: 'Inception', Year: '2010', imdbID: 'tt1375666', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BMjAxMzc5NzAxN15BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg' },
+    { Title: 'Interstellar', Year: '2014', imdbID: 'tt0816692', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDAtMmE0MS00ZDxhLWE3ZGQtODExMzc0ZDJiMzlmXkEyXkFqcGdeQXVyMzQ0MjMwOTc@._V1_SX300.jpg' },
+    { Title: 'Avatar', Year: '2009', imdbID: 'tt0499549', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BMjEyOTYyMzUxNl8yXkEyXkFqcGdeQXVyMTUzMTg4Mzg@._V1_SX300.jpg' },
+    { Title: 'Pulp Fiction', Year: '1994', imdbID: 'tt0110912', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BNGNhMDIzZTUtNTBlZi00MTRlLWFjM2ItMDJlNDRlMDk1NDA1XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SX300.jpg' },
+    { Title: 'The Matrix', Year: '1999', imdbID: 'tt0133093', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTAwLWI3NTctNzc1ZmQ2ZDkzNzA1XkEyXkFqcGdeQXVyNjU0OTQ0YQ@@._V1_SX300.jpg' },
+    { Title: 'Forrest Gump', Year: '1994', imdbID: 'tt0109830', Type: 'movie', Poster: 'https://m.media-amazon.com/images/M/MV5BNWIwODRlMTAtY2ZjMS00Nzg5LWJjMGMtNmEyNWM3NzE1ODg1XkEyXkFqcGdeQXVyMTQxNzMzNTA@._V1_SX300.jpg' },
+    { Title: 'Breaking Bad', Year: '2008', imdbID: 'tt0903747', Type: 'series', Poster: '' },
+    { Title: 'Planet Earth', Year: '2006', imdbID: 'tt0795176', Type: 'series', Poster: '' }
 ];
 
-// ========================================
-// DOM ELEMENTS
-// ========================================
-
 const searchInput = document.getElementById('searchInput');
+const mediaType = document.getElementById('mediaType');
 const suggestionsContainer = document.getElementById('suggestions');
-const moviesGrid = document.getElementById('moviesGrid');
+const searchStatus = document.getElementById('searchStatus');
 const moviePlayer = document.getElementById('moviePlayer');
-const movieFrame = document.getElementById('movieFrame');
 const movieTitle = document.getElementById('movieTitle');
+const movieFrame = document.getElementById('movieFrame');
+const playerStatus = document.getElementById('playerStatus');
 const backBtn = document.getElementById('backBtn');
+const episodeControls = document.getElementById('episodeControls');
+const seasonInput = document.getElementById('seasonInput');
+const episodeInput = document.getElementById('episodeInput');
+const playEpisodeBtn = document.getElementById('playEpisodeBtn');
+const backupPlayerBtn = document.getElementById('backupPlayerBtn');
 
-let currentMovies = [];
 let searchTimeout;
 let searchRequestNumber = 0;
-
-// ========================================
-// SECURITY PROTECTION
-// ========================================
-
-// Block JavaScript popup windows.
-window.open = function () {
-    console.warn('Omalive blocked a popup.');
-    return null;
-};
-
-// Block external links from navigating the main page.
-document.addEventListener('click', function (event) {
-    const link = event.target.closest('a');
-
-    if (!link || !link.href) return;
-
-    try {
-        const destination = new URL(link.href, window.location.href);
-
-        if (destination.origin !== window.location.origin) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            console.warn(
-                'Omalive blocked external navigation:',
-                destination.origin
-            );
-        }
-    } catch {
-        event.preventDefault();
-    }
-}, true);
-
-// Prevent the movie iframe from being given weaker permissions.
-movieFrame.setAttribute(
-    'sandbox',
-    'allow-scripts allow-presentation'
-);
-
-movieFrame.setAttribute('referrerpolicy', 'no-referrer');
-
-// Only permit the configured streaming provider.
-function createSafeStreamURL(movieId) {
-    if (!/^tt\d+$/.test(movieId)) {
-        return null;
-    }
-
-    const url = new URL(
-        `${STREAMING_API}/${encodeURIComponent(movieId)}`
-    );
-
-    if (
-        url.origin !== ALLOWED_STREAM_ORIGIN ||
-        url.protocol !== 'https:'
-    ) {
-        return null;
-    }
-
-    return url.href;
-}
-
-// ========================================
-// EVENT LISTENERS
-// ========================================
+let selectedTitle = null;
+let streamDomain = 'vidapi.xyz';
 
 searchInput.addEventListener('input', handleSearch);
-searchInput.addEventListener('keydown', handleKeyPress);
-
+searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        clearTimeout(searchTimeout);
+        searchTitles(searchInput.value.trim());
+    }
+});
+mediaType.addEventListener('change', () => {
+    clearTimeout(searchTimeout);
+    if (searchInput.value.trim().length >= 2) {
+        searchTitles(searchInput.value.trim());
+    }
+});
 backBtn.addEventListener('click', goBackToSearch);
+playEpisodeBtn.addEventListener('click', playSelectedEpisode);
+backupPlayerBtn.addEventListener('click', switchStreamDomain);
 
-document.addEventListener('click', function (event) {
+document.addEventListener('click', event => {
     if (
         event.target !== searchInput &&
         !suggestionsContainer.contains(event.target)
     ) {
-        suggestionsContainer.classList.remove('show');
+        closeSuggestions();
     }
 });
 
-// ========================================
-// MOVIE SEARCH
-// ========================================
-
-function handleSearch(event) {
-    const query = event.target.value.trim();
-
+function handleSearch() {
+    const query = searchInput.value.trim();
     clearTimeout(searchTimeout);
 
     if (query.length < 2) {
-        suggestionsContainer.classList.remove('show');
+        searchRequestNumber++;
+        closeSuggestions();
+        searchStatus.textContent = 'Search the catalog, then select a video file from your device to play it here.';
         return;
     }
 
-    searchTimeout = setTimeout(() => {
-        searchMovies(query);
-    }, 300);
+    searchStatus.textContent = 'Searching…';
+    searchTimeout = setTimeout(() => searchTitles(query), 300);
 }
 
-function handleKeyPress(event) {
-    if (event.key === 'Enter') {
-        const query = searchInput.value.trim();
+async function searchTitles(query) {
+    if (query.length < 2) return;
 
-        if (query.length > 0) {
-            clearTimeout(searchTimeout);
-            searchMovies(query);
-        }
-    }
-}
-
-async function searchMovies(query) {
     const requestNumber = ++searchRequestNumber;
+    const type = mediaType.value;
 
     try {
-        const response = await fetch(
-            `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&type=movie&apikey=${encodeURIComponent(OMDB_API_KEY)}`,
-            {
-                method: 'GET',
-                headers: {
-                    Accept: 'application/json'
-                }
-            }
-        );
+        const params = new URLSearchParams({
+            s: query,
+            type,
+            apikey: OMDB_API_KEY
+        });
+        const response = await fetch(`https://www.omdbapi.com/?${params}`, {
+            headers: { Accept: 'application/json' }
+        });
 
         if (!response.ok) {
-            throw new Error('Movie search failed.');
+            throw new Error(`Catalog search failed (${response.status}).`);
         }
 
         const data = await response.json();
-
-        // Ignore older searches that finished late.
         if (requestNumber !== searchRequestNumber) return;
 
-        if (
-            data.Response === 'True' &&
-            Array.isArray(data.Search)
-        ) {
-            currentMovies = data.Search;
-            displaySuggestions(currentMovies);
+        if (data.Response === 'True' && Array.isArray(data.Search)) {
+            displaySuggestions(data.Search);
+            searchStatus.textContent = `${data.totalResults || data.Search.length} ${type === 'series' ? 'shows' : 'movies'} found.`;
         } else {
-            searchOfflineMovies(query);
+            showOfflineResults(query, type);
         }
-
     } catch (error) {
-        console.error('Movie search error:', error);
-
+        console.error('Catalog search error:', error);
         if (requestNumber === searchRequestNumber) {
-            searchOfflineMovies(query);
+            showOfflineResults(query, type);
         }
     }
 }
 
-// ========================================
-// OFFLINE SEARCH
-// ========================================
-
-function searchOfflineMovies(query) {
-    const lowerQuery = query.toLowerCase();
-
-    const results = OFFLINE_MOVIES.filter(movie =>
-        movie.Title.toLowerCase().includes(lowerQuery) ||
-        movie.Year.includes(query)
+function showOfflineResults(query, type) {
+    const normalizedQuery = query.toLowerCase();
+    const results = OFFLINE_TITLES.filter(title =>
+        title.Type === type &&
+        (title.Title.toLowerCase().includes(normalizedQuery) ||
+            title.Year?.includes(query))
     );
 
-    currentMovies = results;
-
-    if (results.length > 0) {
+    if (results.length) {
         displaySuggestions(results);
-    } else {
-        suggestionsContainer.replaceChildren();
-
-        const message = document.createElement('div');
-
-        message.className = 'suggestion-item';
-        message.textContent = `No movies found for "${query}"`;
-
-        suggestionsContainer.appendChild(message);
-        suggestionsContainer.classList.add('show');
+        searchStatus.textContent = 'Showing a small offline catalog because the movie database could not be reached.';
+        return;
     }
+
+    suggestionsContainer.replaceChildren();
+    const message = document.createElement('div');
+    message.className = 'suggestion-empty';
+    message.textContent = `No ${type === 'series' ? 'shows' : 'movies'} found for “${query}”.`;
+    suggestionsContainer.appendChild(message);
+    suggestionsContainer.classList.add('show');
+    searchInput.setAttribute('aria-expanded', 'true');
+    searchStatus.textContent = 'Try another title or check your connection.';
 }
 
-// ========================================
-// DISPLAY MOVIE SUGGESTIONS
-// ========================================
-
-function displaySuggestions(movies) {
+function displaySuggestions(titles) {
     suggestionsContainer.replaceChildren();
 
-    movies.slice(0, 8).forEach(movie => {
-        const item = document.createElement('div');
+    titles.slice(0, 8).forEach(title => {
+        const item = document.createElement('button');
+        item.type = 'button';
         item.className = 'suggestion-item';
+        item.setAttribute('role', 'option');
 
         const poster = document.createElement('img');
         poster.className = 'suggestion-poster';
-        poster.alt = 'Movie poster';
-
-        const fallbackImage =
-            'data:image/svg+xml,' +
-            encodeURIComponent(
-                '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60"><rect width="100%" height="100%" fill="#444"/></svg>'
-            );
-
-        let posterURL = fallbackImage;
-
-        if (movie.Poster && movie.Poster !== 'N/A') {
-            try {
-                const parsedURL = new URL(movie.Poster);
-
-                if (
-                    parsedURL.protocol === 'https:' &&
-                    parsedURL.hostname === 'm.media-amazon.com'
-                ) {
-                    posterURL = parsedURL.href;
-                }
-            } catch {
-                // Keep the fallback image.
-            }
-        }
-
-        poster.src = posterURL;
-
-        poster.onerror = function () {
-            poster.src = fallbackImage;
+        poster.alt = '';
+        poster.loading = 'lazy';
+        poster.src = getPosterURL(title.Poster);
+        poster.onerror = () => {
+            poster.src = getPosterFallback();
         };
 
-        const info = document.createElement('div');
+        const info = document.createElement('span');
         info.className = 'suggestion-info';
 
-        const title = document.createElement('div');
-        title.className = 'suggestion-title';
-        title.textContent = movie.Title;
+        const name = document.createElement('span');
+        name.className = 'suggestion-title';
+        name.textContent = title.Title;
 
-        const year = document.createElement('div');
-        year.className = 'suggestion-year';
-        year.textContent = movie.Year;
+        const details = document.createElement('span');
+        details.className = 'suggestion-year';
+        details.textContent = `${title.Year || 'Year unknown'} · ${title.Type === 'series' ? 'TV show' : 'Movie'}`;
 
-        info.append(title, year);
+        info.append(name, details);
         item.append(poster, info);
-
-        item.addEventListener('click', () => {
-            playMovie(movie);
-        });
-
+        item.addEventListener('click', () => selectTitle(title));
         suggestionsContainer.appendChild(item);
     });
 
     suggestionsContainer.classList.add('show');
+    searchInput.setAttribute('aria-expanded', 'true');
 }
 
-// ========================================
-// PLAY MOVIE
-// ========================================
-
-function playMovie(movie) {
-    console.log('Playing movie:', movie.Title);
-
-    const movieId = movie.imdbID;
-
-    if (!movieId) {
-        alert('Movie ID not found.');
-        return;
+function getPosterURL(poster) {
+    if (typeof poster === 'string' && poster !== 'N/A') {
+        try {
+            const url = new URL(poster);
+            if (url.protocol === 'https:' && url.hostname === 'm.media-amazon.com') {
+                return url.href;
+            }
+        } catch {
+            // Fall through to the local placeholder.
+        }
     }
+    return getPosterFallback();
+}
 
-    const safeURL = createSafeStreamURL(movieId);
+function getPosterFallback() {
+    return `data:image/svg+xml,${encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="84"><rect width="100%" height="100%" fill="#20283c"/><text x="50%" y="55%" text-anchor="middle" fill="#788198" font-size="24">▶</text></svg>'
+    )}`;
+}
 
-    if (!safeURL) {
-        alert('This movie has an invalid streaming address.');
-        return;
-    }
-
-    suggestionsContainer.classList.remove('show');
-
+function selectTitle(title) {
+    closeSuggestions();
     moviePlayer.classList.remove('hidden');
-    moviesGrid.replaceChildren();
-
-    searchInput.value = movie.Title;
-
-    movieTitle.textContent = `${movie.Title} (${movie.Year})`;
-
-    // Load only the approved streaming URL.
-    movieFrame.src = safeURL;
-
-    moviePlayer.scrollIntoView({
-        behavior: 'smooth'
-    });
+    searchInput.value = title.Title;
+    movieTitle.textContent = `${title.Title} (${title.Year || 'Year unknown'})`;
+    searchStatus.textContent = '';
+    selectedTitle = title;
+    streamDomain = 'vidapi.xyz';
+    episodeControls.classList.toggle('hidden', title.Type !== 'series');
+    backupPlayerBtn.textContent = 'Try backup player (vidapi.site)';
+    playerStatus.textContent = 'Pop-ups and top-level redirects are blocked. If playback is blocked, try the backup host; VidAPI may need to allow this site in its embed policy.';
+    loadSelectedTitle();
+    moviePlayer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// ========================================
-// BACK TO SEARCH
-// ========================================
+function loadSelectedTitle() {
+    if (!selectedTitle) return;
+
+    const id = selectedTitle.imdbID;
+    if (typeof id !== 'string' || !/^(tt\d+|\d+)$/.test(id)) {
+        playerStatus.textContent = 'This catalog result does not have a valid IMDb or TMDB ID.';
+        movieFrame.removeAttribute('src');
+        return;
+    }
+
+    let path = `/embed/movie/${encodeURIComponent(id)}`;
+    if (selectedTitle.Type === 'series') {
+        const season = Number(seasonInput.value);
+        const episode = Number(episodeInput.value);
+        if (
+            !Number.isInteger(season) || season < 1 ||
+            !Number.isInteger(episode) || episode < 1
+        ) {
+            playerStatus.textContent = 'Enter a season and episode number greater than zero.';
+            return;
+        }
+        path = `/embed/tv/${encodeURIComponent(id)}/${season}/${episode}`;
+    }
+
+    movieFrame.src = `https://${streamDomain}${path}`;
+}
+
+function playSelectedEpisode() {
+    loadSelectedTitle();
+}
+
+function switchStreamDomain() {
+    if (!selectedTitle) return;
+    streamDomain = streamDomain === 'vidapi.xyz' ? 'vidapi.site' : 'vidapi.xyz';
+    backupPlayerBtn.textContent = `Try ${streamDomain === 'vidapi.xyz' ? 'backup player (vidapi.site)' : 'vidapi.xyz'}`;
+    loadSelectedTitle();
+}
+
+function closeSuggestions() {
+    suggestionsContainer.classList.remove('show');
+    searchInput.setAttribute('aria-expanded', 'false');
+}
 
 function goBackToSearch() {
-    // Stop the current player.
-    movieFrame.src = 'about:blank';
-
+    movieFrame.removeAttribute('src');
+    selectedTitle = null;
     moviePlayer.classList.add('hidden');
-
-    suggestionsContainer.classList.remove('show');
-
-    moviesGrid.replaceChildren();
-
     searchInput.value = '';
-
+    searchStatus.textContent = 'Search the catalog, then select a video file from your device to play it here.';
     searchInput.focus();
-}
-
-// ========================================
-// INITIALIZE
-// ========================================
-
-function init() {
-    console.log('🎬 Omalive initialized.');
-    console.log('🛡️ Popup protection enabled.');
-    console.log('🛡️ Main-page external navigation protection enabled.');
-    console.log('🛡️ Streaming iframe sandbox enabled.');
-    console.log('🔍 OMDB movie search ready.');
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
 }

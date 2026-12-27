@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Omalive - Movie Streaming</title>
+    <title>Omalive - Movie &amp; TV Streaming</title>
 
     <!-- Website security policy -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -14,7 +14,7 @@
         style-src 'self';
         img-src 'self' data: https://m.media-amazon.com;
         connect-src 'self' https://www.omdbapi.com;
-        frame-src https://vidapi.xyz;
+        frame-src https://vidapi.xyz https://vidapi.site;
         object-src 'none';
         base-uri 'self';
         form-action 'self';
@@ -27,50 +27,76 @@
 <body>
     <div class="container">
 
-        <header>
+        <header class="site-header">
             <h1 class="logo">🎬 Omalive</h1>
-            <p class="tagline">Stream Movies Instantly</p>
+            <p class="tagline">Find a movie or show and start watching</p>
         </header>
 
-        <div class="search-section">
-            <input
-                type="text"
-                id="searchInput"
-                class="search-box"
-                placeholder="Search for a movie..."
-                autocomplete="off"
-            >
+        <main>
+            <section class="search-section" aria-label="Search movies and shows">
+                <label class="search-label" for="searchInput">Search movies &amp; TV shows</label>
+                <div class="search-controls">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-box"
+                        placeholder="Try a title, like The Matrix"
+                        autocomplete="off"
+                        aria-controls="suggestions"
+                        aria-expanded="false"
+                    >
+                    <select id="mediaType" class="media-type" aria-label="Search type">
+                        <option value="movie">Movies</option>
+                        <option value="series">TV shows</option>
+                    </select>
+                </div>
 
-            <div id="suggestions" class="suggestions-list"></div>
-        </div>
+                <div id="suggestions" class="suggestions-list" role="listbox" aria-label="Search results"></div>
+                <p id="searchStatus" class="search-status" role="status" aria-live="polite">
+                    Search for a movie or show, then choose a result to play it.
+                </p>
+            </section>
 
-        <div id="moviePlayer" class="movie-player hidden">
+            <section id="moviePlayer" class="movie-player hidden" aria-label="Video player">
+                <button id="backBtn" class="back-btn" type="button">
+                    <span aria-hidden="true">←</span> Back to search
+                </button>
 
-            <button id="backBtn" class="back-btn">
-                ← Back to Search
-            </button>
+                <div class="player-heading">
+                    <div>
+                        <p class="eyebrow">NOW PLAYING</p>
+                        <h2 id="movieTitle" class="movie-title"></h2>
+                        <div id="episodeControls" class="episode-controls hidden">
+                            <label>
+                                Season
+                                <input id="seasonInput" type="number" min="1" max="999" value="1">
+                            </label>
+                            <label>
+                                Episode
+                                <input id="episodeInput" type="number" min="1" max="999" value="1">
+                            </label>
+                            <button id="playEpisodeBtn" class="episode-button" type="button">Play episode</button>
+                        </div>
+                    </div>
+                    <button id="backupPlayerBtn" class="episode-button" type="button">Try backup player</button>
+                </div>
 
-            <h2 id="movieTitle" class="movie-title"></h2>
+                <div class="player-container">
+                    <iframe
+                        id="movieFrame"
+                        class="stream-player"
+                        title="VidAPI Movie and TV Player"
+                        sandbox="allow-scripts allow-same-origin allow-presentation"
+                        allow="fullscreen; picture-in-picture"
+                        referrerpolicy="no-referrer"
+                    ></iframe>
+                </div>
 
-            <div class="player-container">
-                <iframe
-                    id="movieFrame"
-                    class="player"
-                    title="Movie Player"
-                    sandbox="allow-scripts allow-presentation"
-                    allow="fullscreen"
-                    allowfullscreen
-                    referrerpolicy="no-referrer"
-                ></iframe>
-            </div>
-
-            <p class="security-message">
-                🛡️ Omalive security protection is enabled.
-            </p>
-
-        </div>
-
-        <div id="moviesGrid" class="movies-grid"></div>
+                <p id="playerStatus" class="security-message" role="status" aria-live="polite">
+                    Pop-ups and top-level redirects are blocked. If playback is blocked, try the backup host; VidAPI may need to allow this site in its embed policy.
+                </p>
+            </section>
+        </main>
 
     </div>
 
