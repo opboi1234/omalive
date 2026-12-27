@@ -24,6 +24,7 @@ const elements = {
     searchInput: document.getElementById('searchInput'),
     searchType: document.getElementById('searchType'),
     searchResults: document.getElementById('searchResults'),
+    catalog: document.getElementById('catalog'),
     statusMessage: document.getElementById('statusMessage'),
     detailsSection: document.getElementById('detailsSection'),
     detailsTitle: document.getElementById('detailsTitle'),
@@ -60,6 +61,7 @@ elements.searchInput.addEventListener('input', () => {
 });
 
 elements.searchType.addEventListener('change', () => {
+    renderCatalog();
     const query = elements.searchInput.value.trim();
     if (query.length >= 2) searchTitles(query);
 });
@@ -68,6 +70,7 @@ elements.closeDetails.addEventListener('click', closeDetails);
 window.addEventListener('beforeunload', clearObjectURL);
 
 renderWatchlist();
+renderCatalog();
 
 function loadWatchlist() {
     try {
@@ -153,6 +156,17 @@ function showSearchResults(titles) {
     });
 }
 
+function renderCatalog() {
+    const type = elements.searchType.value;
+    const titles = OFFLINE_TITLES.filter(title =>
+        type === 'all' || title.Type === type
+    );
+    elements.catalog.replaceChildren();
+    titles.forEach(title => {
+        elements.catalog.appendChild(createTitleCard(title, 'catalog'));
+    });
+}
+
 function createTitleCard(title, mode) {
     const card = document.createElement('article');
     card.className = 'title-card';
@@ -174,7 +188,7 @@ function createTitleCard(title, mode) {
     const actions = document.createElement('div');
     actions.className = 'card-actions';
 
-    if (mode === 'search') {
+    if (mode !== 'watchlist') {
         const detailsButton = makeButton('Details', 'secondary-button', () => showDetails(title));
         actions.append(detailsButton);
         if (!watchlist.some(saved => saved.imdbID === title.imdbID)) {
@@ -230,6 +244,7 @@ function addToWatchlist(title) {
     }, ...watchlist];
     saveWatchlist();
     renderWatchlist();
+    renderCatalog();
     showSearchResultsFromCurrentQuery();
 }
 
@@ -242,6 +257,7 @@ function removeFromWatchlist(id) {
     watchlist = watchlist.filter(title => title.imdbID !== id);
     saveWatchlist();
     renderWatchlist();
+    renderCatalog();
     showSearchResultsFromCurrentQuery();
 }
 

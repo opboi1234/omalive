@@ -4,6 +4,10 @@ A small, ad-free title finder and personal watchlist for movies and TV shows.
 Search and episode information come from OMDb. The watchlist is stored in this
 browser, and video playback uses files you select on your own device.
 
+The home page includes a starter catalog of movies and shows, so there are
+titles to browse immediately without searching. The catalog contains title
+information, not movie or episode video files.
+
 ## Run it
 
 Open `index.html` in a browser, or serve this folder with any static web server.
