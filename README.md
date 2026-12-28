@@ -29,9 +29,9 @@ Movies use `https://vidapi.xyz/embed/movie/{id}`. TV episodes use
 returned by OMDb. If the `.xyz` host cannot be reached, use **Try backup player**
 to switch to VidAPI's official `vidapi.site` domain.
 
-The player is embedded in a sandbox that allows the scripts, autoplay, and
-playback features needed by the provider but blocks pop-ups and navigation of
-the top-level Omalive page. It sends VidAPI only the site's origin as the
-referrer. The browser cannot override a refusal from VidAPI to embed a
-particular page or domain. If the embed is blocked, the provider must allow the
-deployed site in its framing policy.
+VidAPI requires its player to be embedded without an iframe sandbox. This lets
+the provider's player operate, but content inside it may open pop-ups or
+navigate away from Omalive. The parent page cannot reliably block those actions
+for a cross-origin frame. The embed sends VidAPI only the site's origin as its
+referrer. If the embed remains blocked, VidAPI must allow the deployed site in
+its framing policy.
